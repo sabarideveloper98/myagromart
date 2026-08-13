@@ -7,7 +7,7 @@ const cropsList = [
   'Tomato', 'Chilli', 'Cotton', 'Paddy', 'Maize', 'Groundnut', 'Onion', 'Brinjal', 'Okra', 'Sugarcane', 'Other'
 ];
 
-
+const API_URL = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace(/\/$/, '') : '';
 
 const AIAssistantPage = () => {
   const [categories, setCategories] = useState([]);
@@ -23,7 +23,7 @@ const AIAssistantPage = () => {
   React.useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const { data } = await axios.get('/api/categories');
+        const { data } = await axios.get(`${API_URL}/api/categories`);
         if (data.success) {
           setCategories(data.categories || []);
         }
@@ -34,7 +34,7 @@ const AIAssistantPage = () => {
     fetchCategories();
     const fetchSymptoms = async () => {
       try {
-        const { data } = await axios.get('/api/products/symptoms');
+        const { data } = await axios.get(`${API_URL}/api/products/symptoms`);
         if (data.success) {
           setCommonSymptoms(data.symptoms);
         }
@@ -64,7 +64,7 @@ const AIAssistantPage = () => {
     setResult(null);
 
     try {
-      const response = await axios.post('/api/ai/suggest', {
+      const response = await axios.post(`${API_URL}/api/ai/suggest`, {
         category,
         issue: finalIssueText,
         symptoms: selectedSymptoms

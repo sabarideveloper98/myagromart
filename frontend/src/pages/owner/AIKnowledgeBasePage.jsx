@@ -34,7 +34,7 @@ const AIKnowledgeBasePage = () => {
     fetchIssues();
   }, []);
 
-  
+
   const handleEditClick = (issue) => {
     setFormData({
       crop: issue.crop || '',
@@ -127,19 +127,19 @@ const AIKnowledgeBasePage = () => {
           </div>
         </div>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={() => { setActiveTab('list'); setEditingId(null); }}
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${activeTab === 'list' ? 'bg-emerald-100 text-emerald-700' : 'bg-white border text-slate-600 hover:bg-slate-50'}`}
           >
             Issues List
           </button>
-          <button 
+          <button
             onClick={() => { setActiveTab('add'); setEditingId(null); setFormData({ crop: '', issue: '', issueCategory: 'Disease', symptoms: '', causes: '', recommendedCategories: '', recommendedActiveIngredients: '', prevention: '', explanation: '' }); }}
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors flex items-center gap-1 ${activeTab === 'add' ? 'bg-emerald-600 text-white' : 'bg-white border text-slate-600 hover:bg-slate-50'}`}
           >
             {editingId ? <Edit2 className="w-4 h-4" /> : <Plus className="w-4 h-4" />} {editingId ? 'Edit Issue' : 'Add Issue'}
           </button>
-          <button 
+          <button
             onClick={() => { setActiveTab('import'); setEditingId(null); }}
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors flex items-center gap-1 ${activeTab === 'import' ? 'bg-blue-600 text-white' : 'bg-white border text-slate-600 hover:bg-slate-50'}`}
           >
@@ -254,7 +254,7 @@ const AIKnowledgeBasePage = () => {
               <p className="font-semibold mb-1">Bulk Import Instructions:</p>
               <p>Paste a valid JSON array of objects representing crop issues. Example:</p>
               <pre className="mt-2 bg-blue-100 p-3 rounded text-xs overflow-x-auto">
-{`[
+                {`[
   {
     "crop": "Tomato",
     "issue": "Leaf Curl Virus",
@@ -266,10 +266,10 @@ const AIKnowledgeBasePage = () => {
               </pre>
             </div>
             <div>
-              <textarea 
-                value={bulkData} 
-                onChange={(e) => setBulkData(e.target.value)} 
-                rows="15" 
+              <textarea
+                value={bulkData}
+                onChange={(e) => setBulkData(e.target.value)}
+                rows="15"
                 className="w-full border border-slate-300 rounded-lg p-4 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
                 placeholder="Paste JSON array here..."
                 required

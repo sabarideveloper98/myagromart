@@ -11,7 +11,8 @@ import {
   Upload,
   AlertTriangle,
   RefreshCw,
-  CheckCircle2
+  CheckCircle2,
+  X
 } from 'lucide-react';
 
 const ProductListPage = () => {
@@ -42,6 +43,7 @@ const ProductListPage = () => {
     composition: '',
     usageInstructions: '',
     suitableCrops: '',
+    problemsSolved: [],
     isFeatured: false,
     imageUrls: ''
   });
@@ -88,6 +90,7 @@ const ProductListPage = () => {
       composition: '',
       usageInstructions: '',
       suitableCrops: 'Paddy, Wheat, Vegetables',
+      problemsSolved: [],
       isFeatured: false,
       imageUrls: ''
     });
@@ -112,6 +115,7 @@ const ProductListPage = () => {
       composition: prod.composition || '',
       usageInstructions: prod.usageInstructions || '',
       suitableCrops: prod.suitableCrops?.join(', ') || '',
+      problemsSolved: prod.problemsSolved || [],
       isFeatured: prod.isFeatured || false,
       imageUrls: prod.images?.[0] || ''
     });
@@ -126,7 +130,7 @@ const ProductListPage = () => {
     try {
       const formData = new FormData();
       Object.keys(form).forEach((key) => {
-        if (key === 'category') {
+        if (key === 'category' || key === 'problemsSolved') {
           formData.append(key, JSON.stringify(form[key]));
         } else {
           formData.append(key, form[key]);
@@ -495,6 +499,44 @@ const ProductListPage = () => {
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"
             ></textarea>
+          </div>
+
+          <div>
+            <label className="font-bold text-slate-700 block mb-1">Symptoms / Problems Solved (Press Enter to add)</label>
+            <div className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-wrap gap-2 items-center min-h-[46px]">
+              {form.problemsSolved.map((tag, idx) => (
+                <span key={idx} className="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+                  {tag}
+                  <button 
+                    type="button" 
+                    onClick={() => {
+                      const newTags = [...form.problemsSolved];
+                      newTags.splice(idx, 1);
+                      setForm({ ...form, problemsSolved: newTags });
+                    }} 
+                    className="hover:text-rose-600 focus:outline-none"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+              <input
+                type="text"
+                placeholder="Type symptom and press Enter..."
+                className="bg-transparent border-none outline-none text-xs flex-1 min-w-[150px] placeholder:text-slate-400"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = e.target.value.trim();
+                    if (val && !form.problemsSolved.includes(val)) {
+                      setForm({ ...form, problemsSolved: [...form.problemsSolved, val] });
+                      e.target.value = '';
+                    }
+                  }
+                }}
+              />
+            </div>
+            <span className="text-[10px] text-slate-400 mt-1 block">Add symptoms or diseases this product resolves (e.g., "Yellow leaves", "Fungus").</span>
           </div>
 
           {/* Cloudinary Image Upload input */}

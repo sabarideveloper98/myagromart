@@ -106,6 +106,15 @@ const Navbar = () => {
               <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
               <span>Combo Packs</span>
             </Link>
+            <Link
+              to="/ai-advisor"
+              className={`flex items-center gap-1 hover:text-emerald-600 transition-colors ${
+                location.pathname === '/ai-advisor' ? 'text-emerald-600 font-semibold' : ''
+              }`}
+            >
+              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <span>AI Advisor</span>
+            </Link>
           </nav>
 
           {/* User Actions */}
@@ -260,7 +269,14 @@ const Navbar = () => {
               <Sparkles className="w-4 h-4 text-amber-500" />
               Combo Packs
             </Link>
-
+            <Link
+              to="/ai-advisor"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 flex items-center gap-2"
+            >
+              <Sparkles className="w-4 h-4 text-emerald-500" />
+              AI Advisor
+            </Link>
             {isAuthenticated && user?.role === 'shop_owner' && (
               <Link
                 to="/owner/dashboard"

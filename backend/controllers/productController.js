@@ -108,7 +108,7 @@ const createProduct = async (req, res, next) => {
   try {
     const {
       name, description, sku, brand, fertilizerType,
-      price, discountPrice, stock, unit, isFeatured, composition, usageInstructions, suitableCrops
+      price, discountPrice, stock, unit, isFeatured, composition, usageInstructions, suitableCrops, problemsSolved
     } = req.body;
 
     let category = req.body.category;
@@ -118,6 +118,17 @@ const createProduct = async (req, res, next) => {
       } catch (e) {
         category = [category]; // Fallback if single ID string
       }
+    }
+
+    let problemsSolvedArr = [];
+    if (typeof problemsSolved === 'string') {
+      try {
+        problemsSolvedArr = JSON.parse(problemsSolved);
+      } catch (e) {
+        problemsSolvedArr = [problemsSolved];
+      }
+    } else if (Array.isArray(problemsSolved)) {
+      problemsSolvedArr = problemsSolved;
     }
 
     let imageUrls = [];
@@ -147,7 +158,8 @@ const createProduct = async (req, res, next) => {
       isFeatured: isFeatured === 'true' || isFeatured === true,
       composition: composition || '',
       usageInstructions: usageInstructions || '',
-      suitableCrops: suitableCrops ? (typeof suitableCrops === 'string' ? suitableCrops.split(',') : suitableCrops) : []
+      suitableCrops: suitableCrops ? (typeof suitableCrops === 'string' ? suitableCrops.split(',') : suitableCrops) : [],
+      problemsSolved: problemsSolvedArr
     });
 
     // Record initial stock history log
@@ -197,6 +209,14 @@ const updateProduct = async (req, res, next) => {
         req.body.category = JSON.parse(req.body.category);
       } catch (e) {
         req.body.category = [req.body.category];
+      }
+    }
+
+    if (req.body.problemsSolved && typeof req.body.problemsSolved === 'string') {
+      try {
+        req.body.problemsSolved = JSON.parse(req.body.problemsSolved);
+      } catch (e) {
+        req.body.problemsSolved = [req.body.problemsSolved];
       }
     }
 
@@ -257,7 +277,40 @@ const getLowStockProducts = async (req, res, next) => {
   }
 };
 
+
+// @desc Get all unique symptoms from problemsSolved
+// @route GET /api/products/symptoms
+const getAllSymptoms = async (req, res, next) => {
+  try {
+    const products = await Product.find({}, 'problemsSolved');
+    let symptomsSet = new Set();
+    
+    products.forEach(p => {
+      if (p.problemsSolved && p.problemsSolved.length > 0) {
+        p.problemsSolved.forEach(s => {
+          try {
+            const parsed = JSON.parse(s);
+            if (Array.isArray(parsed)) {
+              parsed.forEach(item => symptomsSet.add(item));
+            } else {
+              symptomsSet.add(parsed);
+            }
+          } catch(e) {
+            symptomsSet.add(s);
+          }
+        });
+      }
+    });
+
+    const symptoms = Array.from(symptomsSet).filter(Boolean).map(s => s.trim());
+    res.json({ success: true, symptoms });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
+  getAllSymptoms,
   getProducts,
   getProductById,
   createProduct,

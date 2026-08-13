@@ -6,13 +6,15 @@ const {
   createProduct,
   updateProduct,
   deleteProduct,
-  getLowStockProducts
+  getLowStockProducts,
+  getAllSymptoms
 } = require('../controllers/productController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 const upload = require('../middleware/uploadMiddleware');
 
 router.get('/', getProducts);
 router.get('/low-stock', protect, authorize('shop_owner', 'admin'), getLowStockProducts);
+router.get('/symptoms', getAllSymptoms);
 router.get('/:id', getProductById);
 
 router.post('/', protect, authorize('shop_owner', 'admin'), upload.array('images', 5), createProduct);

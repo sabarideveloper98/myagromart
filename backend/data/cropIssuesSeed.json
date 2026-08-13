@@ -1,0 +1,196 @@
+[
+  {
+    "crop": "Tomato",
+    "issue": "Tomato Leaf Curl Virus",
+    "issueCategory": "Viral",
+    "symptoms": [
+      "Leaves curling upward",
+      "Yellow leaves",
+      "Stunted growth",
+      "Poor fruit production",
+      "Whiteflies visible under leaves"
+    ],
+    "causes": ["Virus transmitted by whiteflies"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Imidacloprid", "Thiamethoxam", "Dinotefuran"],
+    "prevention": [
+      "Remove infected plants",
+      "Control whiteflies",
+      "Use resistant varieties"
+    ],
+    "explanation": "Tomato Leaf Curl Virus is spread by whiteflies and causes leaf curling, yellowing and poor fruit yield."
+  },
+  {
+    "crop": "Tomato",
+    "issue": "Early Blight",
+    "issueCategory": "Fungal",
+    "symptoms": [
+      "Brown spots on leaves with concentric rings",
+      "Lower leaves yellowing and dropping",
+      "Dark lesions on stems"
+    ],
+    "causes": ["Alternaria solani fungus"],
+    "recommendedCategories": ["Fungicide"],
+    "recommendedActiveIngredients": ["Mancozeb", "Chlorothalonil", "Copper Oxychloride"],
+    "prevention": [
+      "Crop rotation",
+      "Ensure good air circulation",
+      "Avoid overhead watering"
+    ],
+    "explanation": "Early blight is a common fungal disease causing dark concentric spots on older leaves, often spreading upwards."
+  },
+  {
+    "crop": "Chilli",
+    "issue": "Chilli Thrips",
+    "issueCategory": "Pest",
+    "symptoms": [
+      "Leaves curling upward",
+      "Scars on leaves and fruits",
+      "Flower drop",
+      "Stunted plant growth"
+    ],
+    "causes": ["Scirtothrips dorsalis feeding on sap"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Spinosad", "Fipronil", "Acetamiprid"],
+    "prevention": [
+      "Use blue sticky traps",
+      "Weed management",
+      "Maintain adequate moisture"
+    ],
+    "explanation": "Thrips suck sap from tender leaves causing them to curl upwards and drop prematurely."
+  },
+  {
+    "crop": "Cotton",
+    "issue": "Pink Bollworm",
+    "issueCategory": "Pest",
+    "symptoms": [
+      "Rosetted flowers",
+      "Holes in bolls",
+      "Premature opening of bolls",
+      "Stained lint"
+    ],
+    "causes": ["Pectinophora gossypiella larvae feeding inside bolls"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Emamectin benzoate", "Spinosad", "Indoxacarb"],
+    "prevention": [
+      "Pheromone traps",
+      "Destroy crop residues after harvest",
+      "Plant early maturing varieties"
+    ],
+    "explanation": "Pink bollworm larvae tunnel into cotton bolls, destroying seeds and staining the lint, severely reducing yield."
+  },
+  {
+    "crop": "Paddy",
+    "issue": "Bacterial Leaf Blight",
+    "issueCategory": "Bacterial",
+    "symptoms": [
+      "Water-soaked yellowish stripes on leaf blades",
+      "Leaves turning white or grayish",
+      "Wilting of seedlings"
+    ],
+    "causes": ["Xanthomonas oryzae bacteria"],
+    "recommendedCategories": ["Bactericide", "Fungicide"],
+    "recommendedActiveIngredients": ["Streptomycin", "Copper Oxychloride", "Validamycin"],
+    "prevention": [
+      "Use disease-free seeds",
+      "Avoid excess nitrogen",
+      "Ensure proper drainage"
+    ],
+    "explanation": "Bacterial leaf blight causes yellowing and drying of leaves, severely affecting photosynthesis and grain filling in paddy."
+  },
+  {
+    "crop": "Maize",
+    "issue": "Fall Armyworm",
+    "issueCategory": "Pest",
+    "symptoms": [
+      "Large ragged holes in leaves",
+      "Sawdust-like frass near the whorl",
+      "Severed seedling stems"
+    ],
+    "causes": ["Spodoptera frugiperda caterpillars"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Chlorantraniliprole", "Emamectin benzoate", "Spinetoram"],
+    "prevention": [
+      "Early planting",
+      "Intercropping with legumes",
+      "Pheromone traps"
+    ],
+    "explanation": "Fall armyworms aggressively feed on the whorl of maize plants, destroying the growing point and leaves."
+  },
+  {
+    "crop": "Groundnut",
+    "issue": "Tikka Disease (Leaf Spot)",
+    "issueCategory": "Fungal",
+    "symptoms": [
+      "Dark circular spots on leaves",
+      "Yellow halo around spots",
+      "Severe defoliation in later stages"
+    ],
+    "causes": ["Cercospora arachidicola (Early) and Cercosporidium personatum (Late) fungi"],
+    "recommendedCategories": ["Fungicide"],
+    "recommendedActiveIngredients": ["Mancozeb", "Carbendazim", "Tebuconazole"],
+    "prevention": [
+      "Crop rotation",
+      "Deep summer ploughing",
+      "Seed treatment"
+    ],
+    "explanation": "Tikka disease causes dark necrotic spots on leaves leading to premature leaf fall and reduced pod size."
+  },
+  {
+    "crop": "Onion",
+    "issue": "Purple Blotch",
+    "issueCategory": "Fungal",
+    "symptoms": [
+      "Small water-soaked lesions on leaves",
+      "Lesions turning purple with yellow halos",
+      "Leaves dying from the tip downwards"
+    ],
+    "causes": ["Alternaria porri fungus"],
+    "recommendedCategories": ["Fungicide"],
+    "recommendedActiveIngredients": ["Mancozeb", "Azoxystrobin", "Difenoconazole"],
+    "prevention": [
+      "Proper spacing for aeration",
+      "Avoid overhead irrigation",
+      "Crop rotation"
+    ],
+    "explanation": "Purple blotch thrives in high humidity, causing purple lesions that weaken leaves and reduce bulb size."
+  },
+  {
+    "crop": "Brinjal",
+    "issue": "Shoot and Fruit Borer",
+    "issueCategory": "Pest",
+    "symptoms": [
+      "Drooping and withering of terminal shoots",
+      "Holes in fruits with excreta",
+      "Rotting fruits"
+    ],
+    "causes": ["Leucinodes orbonalis larvae"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Emamectin benzoate", "Chlorantraniliprole", "Cypermethrin"],
+    "prevention": [
+      "Remove and destroy infected shoots weekly",
+      "Pheromone traps",
+      "Crop rotation"
+    ],
+    "explanation": "The larvae bore into tender shoots causing them to wilt, and later bore into fruits making them unfit for consumption."
+  },
+  {
+    "crop": "Okra",
+    "issue": "Yellow Vein Mosaic Virus",
+    "issueCategory": "Viral",
+    "symptoms": [
+      "Yellowing of the entire network of veins in leaves",
+      "Stunted plant growth",
+      "Small, yellowish, and malformed fruits"
+    ],
+    "causes": ["Virus transmitted by Whiteflies"],
+    "recommendedCategories": ["Insecticide"],
+    "recommendedActiveIngredients": ["Imidacloprid", "Thiamethoxam", "Acetamiprid"],
+    "prevention": [
+      "Use resistant varieties",
+      "Control whitefly vectors early",
+      "Remove infected plants"
+    ],
+    "explanation": "This viral disease is strictly spread by whiteflies. It severely stunts growth and makes fruits unmarketable."
+  }
+]

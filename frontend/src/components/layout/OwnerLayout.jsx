@@ -12,10 +12,11 @@ import {
   LogOut,
   Store,
   Users,
-  ChevronRight,
   Sprout,
   Menu,
-  X
+  X,
+  Database,
+  ChevronRight
 } from 'lucide-react';
 
 const OwnerLayout = () => {
@@ -39,6 +40,7 @@ const OwnerLayout = () => {
     { label: 'Analytics Dashboard', path: '/owner/dashboard', icon: LayoutDashboard },
     { label: 'Products & Stock', path: '/owner/products', icon: Package },
     { label: 'Fertilizer Combos', path: '/owner/combos', icon: Sparkles },
+    { label: 'AI Knowledge Base', path: '/owner/ai-knowledge-base', icon: Database },
     { label: 'Categories & Brands', path: '/owner/categories-brands', icon: Layers },
     { label: 'Order Management', path: '/owner/orders', icon: ShoppingBag },
     { label: 'Sales Reports', path: '/owner/reports', icon: BarChart3 }

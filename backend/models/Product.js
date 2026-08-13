@@ -75,7 +75,17 @@ const productSchema = new mongoose.Schema({
   },
   suitableCrops: [{
     type: String
-  }]
+  }],
+  cropApplicable: [{
+    type: String
+  }],
+  problemsSolved: [{
+    type: String
+  }],
+  activeIngredient: {
+    type: String,
+    default: ''
+  }
 }, { timestamps: true });
 
 productSchema.index({ name: 'text', description: 'text', fertilizerType: 'text' });

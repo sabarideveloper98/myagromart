@@ -50,6 +50,8 @@ app.use('/api/addresses', require('./routes/addressRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/reviews', require('./routes/reviewRoutes'));
 app.use('/api/reports', require('./routes/reportRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
+app.use('/api/admin/ai', require('./routes/aiAdminRoutes'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

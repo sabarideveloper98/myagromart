@@ -24,6 +24,10 @@ import OrderSuccessPage from './pages/customer/OrderSuccessPage';
 import MyOrdersPage from './pages/customer/MyOrdersPage';
 import OrderTrackingPage from './pages/customer/OrderTrackingPage';
 import ProfilePage from './pages/customer/ProfilePage';
+import AIAssistantPage from './pages/customer/AIAssistantPage';
+
+// Admin / Owner Pages
+import AIKnowledgeBasePage from './pages/owner/AIKnowledgeBasePage';
 
 // Owner Pages
 import OwnerDashboard from './pages/owner/OwnerDashboard';
@@ -62,6 +66,7 @@ const App = () => {
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/combos" element={<CombosPage />} />
         <Route path="/product/:id" element={<ProductDetailPage />} />
+        <Route path="/ai-advisor" element={<AIAssistantPage />} />
 
         {/* Protected customer routes */}
         <Route element={<ProtectedRoute allowedRoles={['customer', 'shop_owner', 'admin']} />}>
@@ -79,6 +84,7 @@ const App = () => {
         <Route element={<OwnerLayout />}>
           <Route path="/owner/dashboard" element={<OwnerDashboard />} />
           <Route path="/owner/products" element={<ProductListPage />} />
+          <Route path="/owner/ai-knowledge-base" element={<AIKnowledgeBasePage />} />
           <Route path="/owner/combos" element={<ComboListPage />} />
           <Route path="/owner/categories-brands" element={<CategoryBrandListPage />} />
           <Route path="/owner/orders" element={<OrderListPage />} />
